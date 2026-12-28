@@ -497,7 +497,7 @@ const Home = () => {
               </p>
               <p>
                 If you receive any suspicious emails, phone calls, messages, or job offers claiming to be from PMI Solutions, please report them immediately by emailing:<br/>
-                <strong>Email: <a href="mailto:support@pmisolutions.in" style={{ color: 'var(--accent-color)', fontWeight: '600' }}>support@pmisolutions.in</a></strong>
+                <strong>Email: <a href="mailto:support@pmisolutions.co.in" style={{ color: 'var(--accent-color)', fontWeight: '600' }}>support@pmisolutions.co.in</a></strong>
               </p>
               <p style={{ fontSize: '0.85rem', fontStyle: 'italic', borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '10px', marginTop: '4px' }}>
                 PMI Solutions shall not be responsible for any loss arising from fraudulent recruitment activities carried out by unauthorized individuals or third parties. <strong>Stay alert. Never pay for a job.</strong>
@@ -533,7 +533,7 @@ const Home = () => {
                 <FaUsers className="text-accent" size={20} />
                 <div>
                   <h4>Official Coordination Support</h4>
-                  <p className="text-muted" style={{ fontSize: '0.85rem' }}>support@pmisolutions.in</p>
+                  <p className="text-muted" style={{ fontSize: '0.85rem' }}>support@pmisolutions.co.in</p>
                 </div>
               </div>
             </div>

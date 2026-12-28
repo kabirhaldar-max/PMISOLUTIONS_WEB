@@ -67,7 +67,7 @@ const PrivacyStatement = () => {
           {/* Section 5 */}
           <div className="privacy-section">
             <h3>Contact Us</h3>
-            <p>For more information about our privacy practices, if you have questions, or if you would like to make a complaint, please contact us by e-mail at <a href="mailto:support@pmisolutions.in" className="email-highlight">support@pmisolutions.in</a>.</p>
+            <p>For more information about our privacy practices, if you have questions, or if you would like to make a complaint, please contact us by e-mail at <a href="mailto:support@pmisolutions.co.in" className="email-highlight">support@pmisolutions.co.in</a>.</p>
           </div>
 
         </div>

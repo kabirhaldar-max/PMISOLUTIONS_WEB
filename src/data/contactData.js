@@ -1,10 +1,10 @@
 export const contactDetails = {
-  email: "support@pmisolutions.in",
+  email: "support@pmisolutions.co.in",
   faqList: [
     {
       title: "Email Us",
       subtitle: "Get In Touch with Us through Email",
-      content: "📧 support@pmisolutions.in"
+      content: "📧 support@pmisolutions.co.in"
     },
     {
       title: "Call Us & Office Locations",
