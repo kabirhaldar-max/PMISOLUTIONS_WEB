@@ -29,6 +29,15 @@ const sectorIcons = {
   'oil-gas': <FaOilCan size={20} />
 };
 
+const heroImages = {
+  construction:
+    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80',
+  it:
+    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80',
+  'oil-gas':
+    'https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1920&q=80'
+};
+
 const IndustryDetail = () => {
   const { industryId } = useParams();
   const data = industryPagesData[industryId];
@@ -40,7 +49,15 @@ const IndustryDetail = () => {
   return (
     <div className="industry-detail-page">
       {/* 1. Hero Banner */}
-      <section className="ind-hero">
+      <section
+        className="ind-hero"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(11, 31, 58, 0.92) 0%, rgba(11, 31, 58, 0.78) 55%, rgba(11, 31, 58, 0.55) 100%), url(${heroImages[data.id]})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
         <div className="ind-hero-pattern" aria-hidden="true" />
         <div className="container ind-hero-inner animate-fade-in">
           <span className="ind-eyebrow">

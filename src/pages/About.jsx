@@ -1,30 +1,32 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SectionWrapper from '../components/shared/SectionWrapper';
+import Hero from '../components/sections/Hero';
 import LogoImage from '../assets/images/logo/PMI Solutions.png';
 import MountainImage from '../assets/images/impact_mountain.png';
 import { FaHardHat, FaLaptopCode, FaOilCan, FaRocket, FaCompass } from 'react-icons/fa';
 
 const About = () => {
   return (
-    <div className="about-page-luxury" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-dark)', overflow: 'hidden', paddingTop: '100px' }}>
-      <div className="aurora-mesh">
-        <div className="blob blob-1"></div>
-        <div className="blob blob-2"></div>
-      </div>
+    <div className="about-page-luxury" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-dark)', overflow: 'hidden' }}>
+      {/* 1. Hero Banner */}
+      <Hero
+        title="About PMI Solutions"
+        subtitle="Your trusted third-party recruitment and manpower partner across Construction, Information Technology (IT), and Oil & Gas / Petroleum."
+        ctaText="Explore What We Do"
+        ctaPath="/what-we-do"
+        backgroundImage="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80"
+        className="about-hero animate-fade-in"
+      />
 
-      {/* 1. Header */}
-      <section className="page-header py-xl text-center">
+      {/* 2. Intro Lead */}
+      <section className="page-header py-xl text-center" style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)' }}>
         <div className="container animate-fade-in" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="hero-badge-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(15,23,42,0.05)', border: '1px solid rgba(15,23,42,0.12)', padding: '0.35rem 0.95rem', borderRadius: '50px', marginBottom: '1rem' }}>
-            <span className="badge-glow" style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--accent-color)', boxShadow: '0 0 10px var(--accent-color)' }}></span>
-            <span className="badge-text" style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.5px', color: 'var(--text-dark)', textTransform: 'uppercase' }}>Who We Are</span>
-          </div>
-          <h1 className="about-title" style={{ fontSize: '3rem', fontWeight: 800, letterSpacing: '-1px', marginBottom: '1.5rem' }}>
-            Your Trusted Partner for <br />
-            <span className="text-glow-orange" style={{ background: 'linear-gradient(135deg, #FF7A00 0%, #FF9E2A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Recruitment &amp; Manpower</span>
-          </h1>
-          <p className="lead-p" style={{ fontSize: '1.1rem', color: 'var(--text-muted)', lineHeight: '1.8', maxWidth: '880px', margin: '0 auto', textAlign: 'justify' }}>
+          <span className="eyebrow">Who We Are</span>
+          <h2 style={{ marginBottom: '1.25rem' }}>
+            Built on Integrity, Speed &amp; Workforce Excellence
+          </h2>
+          <p className="lead-p" style={{ fontSize: '1.08rem', color: 'var(--text-body)', lineHeight: '1.8', maxWidth: '880px', margin: '0 auto', textAlign: 'justify' }}>
             PMI Solutions was incorporated in 2024 with a clear purpose: to serve as a dependable third-party recruitment and manpower staffing agency helping organizations build capable, safety-conscious, and high-performing teams. Founded by <strong>Harish Sharma</strong>, the company operates on the principles of integrity, transparency, and execution excellence across <strong>Construction</strong>, <strong>Information Technology (IT)</strong>, and <strong>Oil &amp; Gas / Petroleum</strong>.
           </p>
         </div>
