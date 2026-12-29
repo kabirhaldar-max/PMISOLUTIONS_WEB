@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import WhatWeDo from './pages/WhatWeDo';
 import Partnerships from './pages/Partnerships';
+import IndustryDetail from './pages/IndustryDetail';
 import Contact from './pages/Contact';
 import TermsConditions from './pages/TermsConditions';
 import PrivacyStatement from './pages/PrivacyStatement';
@@ -40,6 +41,7 @@ const App = () => {
             <Route path="/about" element={<About />} />
             <Route path="/what-we-do" element={<WhatWeDo />} />
             <Route path="/partnerships" element={<Partnerships />} />
+            <Route path="/industries/:industryId" element={<IndustryDetail />} />
             <Route path="/contact" element={<Contact />} />
 
             {/* Policies */}

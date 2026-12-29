@@ -243,18 +243,12 @@ const Home = () => {
               <div key={ind.id} className="experience-group">
                 <h3 className="experience-group-heading">{ind.name}</h3>
                 <div className="experience-cards-grid">
-                  {ind.companies.map((c, idx) => {
-                    const isVerified = c.name === 'Clark Construction';
-                    return (
-                      <div key={idx} className={`experience-card ${isVerified ? 'verified' : ''}`}>
-                        <CompanyLogo name={c.name} />
-                        <span className="experience-name">{c.name}</span>
-                        <span className={`experience-tag ${isVerified ? 'verified-tag' : ''}`}>
-                          {c.note}
-                        </span>
-                      </div>
-                    );
-                  })}
+                  {ind.companies.map((c, idx) => (
+                    <div key={idx} className="experience-card">
+                      <CompanyLogo name={c.name} />
+                      <span className="experience-name">{c.name}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}

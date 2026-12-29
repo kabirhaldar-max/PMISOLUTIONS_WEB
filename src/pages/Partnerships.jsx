@@ -60,7 +60,7 @@ const Partnerships = () => {
                     </span>
                   )}
                 </div>
-                <span className={`practice-badge ${idx === 0 ? 'verified' : ''}`}>{c.badge}</span>
+                <span className="practice-badge">{c.badge}</span>
                 <h3 className="partner-row-name">{c.name}</h3>
               </div>
 
@@ -83,21 +83,12 @@ const Partnerships = () => {
             <div key={ind.id} className="showcase-group">
               <h3 className="showcase-group-title">{ind.name}</h3>
               <div className="showcase-companies-grid">
-                {ind.companies.map((company, cIdx) => {
-                  const isVerified = company.name === 'Clark Construction';
-                  return (
-                    <div
-                      key={cIdx}
-                      className={`showcase-company-card ${isVerified ? 'verified-card' : ''}`}
-                    >
-                      <CompanyLogo name={company.name} />
-                      <span className="company-name">{company.name}</span>
-                      <span className={`company-note ${isVerified ? 'verified-note' : ''}`}>
-                        {company.note}
-                      </span>
-                    </div>
-                  );
-                })}
+                {ind.companies.map((company, cIdx) => (
+                  <div key={cIdx} className="showcase-company-card">
+                    <CompanyLogo name={company.name} />
+                    <span className="company-name">{company.name}</span>
+                  </div>
+                ))}
               </div>
             </div>
           ))}

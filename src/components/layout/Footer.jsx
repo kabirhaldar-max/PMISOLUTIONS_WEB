@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaLinkedin, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
 import { footerAbout, footerQuickLinks, footerContactInfo, footerPolicyLinks, footerSocialLinks } from '../../data/footerData';
+import { industryLinks } from '../../data/industriesData';
 import LogoImage from '../../assets/images/logo/PMI Solutions.png';
 
 const Footer = () => {
@@ -113,6 +114,20 @@ const Footer = () => {
           </ul>
         </div>
 
+        {/* Column 3: Industries */}
+        <div className="footer-col">
+          <h4 className="footer-heading">Industries</h4>
+          <ul className="footer-links-list">
+            {industryLinks.map((ind) => (
+              <li key={ind.id}>
+                <Link to={ind.path} className="footer-link-item">
+                  {ind.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Column 3: Contact */}
         <div className="footer-col">
           <h4 className="footer-heading">Contact</h4>
@@ -173,8 +188,8 @@ const Footer = () => {
 
         .footer-top-grid {
           display: grid;
-          grid-template-columns: 1.9fr 0.85fr 1.55fr 0.85fr;
-          gap: 2.5rem;
+          grid-template-columns: 1.75fr 0.75fr 1fr 1.45fr 0.8fr;
+          gap: 2rem;
           padding-bottom: 3.5rem;
         }
 

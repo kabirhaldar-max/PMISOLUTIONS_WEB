@@ -9,7 +9,7 @@ export const partnershipsIntro = {
 export const partnerCompanies = [
   {
     name: "Clark Construction — Construction Industry",
-    badge: "Supported Recruitment Requirements",
+    badge: "Construction Practice",
     description:
       "We have supported recruitment requirements for Clark Construction, providing qualified construction professionals including Civil Engineers, Site Engineers, Project Managers, Site Supervisors, Safety Officers, Technicians, and skilled and unskilled manpower aligned with demanding project schedules and safety standards."
   },

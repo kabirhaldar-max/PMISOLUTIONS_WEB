@@ -74,11 +74,11 @@ export const industryVerticals = [
       "Unskilled Workers"
     ],
     companies: [
-      { name: "Clark Construction", note: "Supported Recruitment Requirements" },
-      { name: "Larsen & Toubro (L&T)", note: "Third-Party Manpower & Hiring" },
-      { name: "Shapoorji Pallonji", note: "Third-Party Manpower & Hiring" },
-      { name: "Tata Projects", note: "Third-Party Manpower & Hiring" },
-      { name: "KCC Engineering", note: "Third-Party Manpower & Hiring" }
+      { name: "Clark Construction" },
+      { name: "Larsen & Toubro (L&T)" },
+      { name: "Shapoorji Pallonji" },
+      { name: "Tata Projects" },
+      { name: "KCC Engineering" }
     ]
   },
   {
@@ -98,10 +98,10 @@ export const industryVerticals = [
       "IT Project Managers"
     ],
     companies: [
-      { name: "Tata Consultancy Services (TCS)", note: "Third-Party IT Staffing" },
-      { name: "Infosys", note: "Third-Party IT Staffing" },
-      { name: "Wipro", note: "Third-Party IT Staffing" },
-      { name: "HCLTech", note: "Third-Party IT Staffing" }
+      { name: "Tata Consultancy Services (TCS)" },
+      { name: "Infosys" },
+      { name: "Wipro" },
+      { name: "HCLTech" }
     ]
   },
   {
@@ -121,11 +121,11 @@ export const industryVerticals = [
       "Operations Supervisors"
     ],
     companies: [
-      { name: "Reliance Industries", note: "Third-Party Manpower & Hiring" },
-      { name: "Indian Oil Corporation", note: "Third-Party Manpower & Hiring" },
-      { name: "Bharat Petroleum (BPCL)", note: "Third-Party Manpower & Hiring" },
-      { name: "ONGC", note: "Third-Party Manpower & Hiring" },
-      { name: "Hindustan Petroleum (HPCL)", note: "Third-Party Manpower & Hiring" }
+      { name: "Reliance Industries" },
+      { name: "Indian Oil Corporation" },
+      { name: "Bharat Petroleum (BPCL)" },
+      { name: "ONGC" },
+      { name: "Hindustan Petroleum (HPCL)" }
     ]
   }
 ];
