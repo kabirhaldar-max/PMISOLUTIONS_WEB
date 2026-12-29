@@ -74,7 +74,7 @@ const Hero = ({
         .hero-image-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(11, 31, 58, 0.88) 0%, rgba(22, 51, 91, 0.78) 100%);
+          background: transparent;
           z-index: 2;
           pointer-events: none;
         }
@@ -82,11 +82,18 @@ const Hero = ({
         .hero-container {
           position: relative;
           z-index: 3;
-          max-width: 820px;
+          max-width: 760px;
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 0.75rem;
+          background: rgba(15, 23, 42, 0.72);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          border-radius: var(--radius-lg);
+          padding: 2.25rem 2.5rem;
+          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
         }
 
         .hero-banner-eyebrow {
@@ -104,14 +111,16 @@ const Hero = ({
         .hero-title {
           color: #FFFFFF;
           margin-bottom: 0.25rem;
+          text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
         }
 
         .hero-subtitle {
           font-size: 1.12rem;
-          color: #E2E8F0;
+          color: #FFFFFF;
           max-width: 680px;
           line-height: 1.6;
           margin-bottom: 0.75rem;
+          text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
         }
 
         .hero-actions {

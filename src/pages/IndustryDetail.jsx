@@ -52,13 +52,12 @@ const IndustryDetail = () => {
       <section
         className="ind-hero"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(11, 31, 58, 0.92) 0%, rgba(11, 31, 58, 0.78) 55%, rgba(11, 31, 58, 0.55) 100%), url(${heroImages[data.id]})`,
+          backgroundImage: `url(${heroImages[data.id]})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
         }}
       >
-        <div className="ind-hero-pattern" aria-hidden="true" />
         <div className="container ind-hero-inner animate-fade-in">
           <span className="ind-eyebrow">
             {sectorIcons[data.id]}
@@ -219,11 +218,20 @@ const IndustryDetail = () => {
         .ind-hero-inner {
           position: relative;
           z-index: 1;
-          max-width: 820px;
+          max-width: 720px;
+          margin-left: max(1.5rem, calc((100% - var(--container-width)) / 2 + 1.5rem));
+          margin-right: 1.5rem;
           display: flex;
           flex-direction: column;
           align-items: flex-start;
           gap: 1rem;
+          background: rgba(15, 23, 42, 0.72);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          border-radius: var(--radius-lg);
+          padding: 2.25rem 2.5rem;
+          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
         }
 
         .ind-eyebrow {
@@ -244,14 +252,16 @@ const IndustryDetail = () => {
         .ind-hero h1 {
           color: #FFFFFF;
           margin: 0;
+          text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
         }
 
         .ind-hero p {
-          color: #DBEAFE;
+          color: #FFFFFF;
           font-size: 1.1rem;
           line-height: 1.65;
           margin: 0;
           max-width: 720px;
+          text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
         }
 
         .ind-hero-actions {

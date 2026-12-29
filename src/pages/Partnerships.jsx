@@ -15,7 +15,7 @@ const Partnerships = () => {
       <section
         className="partnerships-hero animate-fade-in"
         style={{
-          backgroundImage: 'linear-gradient(135deg, rgba(11, 31, 58, 0.82) 0%, rgba(22, 51, 91, 0.72) 100%), url(https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=80)',
+          backgroundImage: 'url(https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=80)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -151,20 +151,29 @@ const Partnerships = () => {
           padding: 4rem 0;
         }
         .partnerships-hero-content {
-          max-width: 780px;
+          max-width: 740px;
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 0.75rem;
+          background: rgba(15, 23, 42, 0.72);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          border-radius: var(--radius-lg);
+          padding: 2.25rem 2.5rem;
+          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
         }
         .partnerships-hero-content h1 {
           color: #FFFFFF;
           margin: 0;
+          text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
         }
         .partnerships-hero-content p {
-          color: #E2E8F0;
+          color: #FFFFFF;
           font-size: 1.08rem;
           margin: 0;
+          text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
         }
         .partnerships-hero-content .hero-banner-eyebrow {
           font-size: 0.74rem;
