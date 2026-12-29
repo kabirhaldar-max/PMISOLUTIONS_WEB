@@ -1,19 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SectionWrapper from '../components/shared/SectionWrapper';
-import Card from '../components/shared/Card';
-import Button from '../components/shared/Button';
 import LogoImage from '../assets/images/logo/PMI Solutions.png';
-import TargetImage from '../assets/images/mission_target.png';
-import EagleImage from '../assets/images/vision_eagle.png';
 import MountainImage from '../assets/images/impact_mountain.png';
-import { FaGlobe, FaAward, FaUsers, FaArrowRight, FaLightbulb, FaRocket, FaFlag, FaCompass } from 'react-icons/fa';
+import { FaHardHat, FaLaptopCode, FaOilCan, FaRocket, FaCompass } from 'react-icons/fa';
 
 const About = () => {
   return (
     <div className="about-page-luxury" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-dark)', overflow: 'hidden', paddingTop: '100px' }}>
-      
-      {/* Background aurora effect */}
       <div className="aurora-mesh">
         <div className="blob blob-1"></div>
         <div className="blob blob-2"></div>
@@ -22,16 +16,16 @@ const About = () => {
       {/* 1. Header */}
       <section className="page-header py-xl text-center">
         <div className="container animate-fade-in" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="hero-badge-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', padding: '0.35rem 0.95rem', borderRadius: '50px', marginBottom: '1rem' }}>
+          <div className="hero-badge-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(15,23,42,0.05)', border: '1px solid rgba(15,23,42,0.12)', padding: '0.35rem 0.95rem', borderRadius: '50px', marginBottom: '1rem' }}>
             <span className="badge-glow" style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--accent-color)', boxShadow: '0 0 10px var(--accent-color)' }}></span>
             <span className="badge-text" style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.5px', color: 'var(--text-dark)', textTransform: 'uppercase' }}>Who We Are</span>
           </div>
           <h1 className="about-title" style={{ fontSize: '3rem', fontWeight: 800, letterSpacing: '-1px', marginBottom: '1.5rem' }}>
-            Advancing the Science of <br />
-            <span className="text-glow-orange" style={{ background: 'linear-gradient(135deg, #FF7A00 0%, #FF9E2A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Project Delivery</span>
+            Your Trusted Partner for <br />
+            <span className="text-glow-orange" style={{ background: 'linear-gradient(135deg, #FF7A00 0%, #FF9E2A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Recruitment &amp; Manpower</span>
           </h1>
-          <p className="lead-p" style={{ fontSize: '1.12rem', color: 'var(--text-muted)', lineHeight: '1.8', maxWidth: '850px', margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word' }}>
-            PMI Solutions was incorporated in 2024 with a vision to deliver world-class business solutions that empower organisations to navigate change, enhance performance, and achieve sustainable growth. Founded by <strong>Harish Sharma</strong>, the company is built on the principles of integrity, innovation, and excellence, partnering with businesses to address complex challenges through strategic thinking, industry expertise, and client-focused execution while delivering innovative, practical, and sustainable solutions that create measurable value and support long-term business success.
+          <p className="lead-p" style={{ fontSize: '1.1rem', color: 'var(--text-muted)', lineHeight: '1.8', maxWidth: '880px', margin: '0 auto', textAlign: 'justify' }}>
+            PMI Solutions was incorporated in 2024 with a clear purpose: to serve as a dependable third-party recruitment and manpower staffing agency helping organizations build capable, safety-conscious, and high-performing teams. Founded by <strong>Harish Sharma</strong>, the company operates on the principles of integrity, transparency, and execution excellence across <strong>Construction</strong>, <strong>Information Technology (IT)</strong>, and <strong>Oil &amp; Gas / Petroleum</strong>.
           </p>
         </div>
       </section>
@@ -41,20 +35,21 @@ const About = () => {
         <div className="grid grid-2 gap-xl align-center" style={{ position: 'relative', zIndex: 2 }}>
           <div className="about-intro-text flex-column gap-md animate-fade-in">
             <h2 style={{ fontSize: '2rem', fontWeight: 700, borderLeft: '4px solid var(--accent-color)', paddingLeft: '1rem', marginBottom: '0.5rem' }}>PMI Solutions</h2>
-            <p className="text-muted" style={{ fontSize: '1.02rem', lineHeight: '1.8', textAlign: 'justify', textJustify: 'inter-word', color: 'var(--text-dark)' }}>
-              At PMI Solutions, we believe that every organisation deserves solutions that are practical, scalable, and future-ready. Our multidisciplinary team combines professional expertise with a deep understanding of evolving market dynamics to deliver measurable outcomes and long-term value. We work closely with our clients to develop tailored strategies that improve operational efficiency, strengthen organisational capabilities, and support informed decision-making.
+            <p style={{ fontSize: '1.02rem', lineHeight: '1.8', textAlign: 'justify', color: 'var(--text-dark)' }}>
+              At PMI Solutions, we act as an extension of our clients' HR and project leadership teams. Whether supporting construction requirements for companies like Clark Construction, placing specialized IT professionals, or mobilizing safety-critical Oil &amp; Gas manpower, we focus on quality screening, fast turnaround, and seamless coordination.
             </p>
-            <p className="text-muted" style={{ fontSize: '1.02rem', lineHeight: '1.8', textAlign: 'justify', textJustify: 'inter-word', color: 'var(--text-dark)' }}>
-              Our commitment extends beyond delivering services—we strive to build enduring partnerships founded on trust, transparency, and accountability. By embracing innovation and maintaining the highest standards of professionalism, PMI Solutions enables businesses to adapt with confidence, unlock new opportunities, and create lasting impact in an increasingly competitive global environment.
+            <p style={{ fontSize: '1.02rem', lineHeight: '1.8', textAlign: 'justify', color: 'var(--text-dark)' }}>
+              Our recruitment specialists manage the entire hiring lifecycle—from candidate sourcing, screening, and interview coordination to onboarding, documentation, and ongoing workforce management for permanent and contract engagements.
             </p>
-            <p className="text-muted" style={{ fontSize: '1.02rem', lineHeight: '1.8', textAlign: 'justify', textJustify: 'inter-word', color: 'var(--text-dark)' }}>
-              As a growing professional services organisation, PMI Solutions remains dedicated to helping clients achieve excellence through quality, continuous improvement, and a relentless focus on delivering exceptional results.
+            <p style={{ fontSize: '1.02rem', lineHeight: '1.8', textAlign: 'justify', color: 'var(--text-dark)' }}>
+              By combining structured hiring processes with deep sector familiarity, PMI Solutions enables enterprises to reduce time-to-hire, maintain compliance, and keep critical projects moving without interruption.
             </p>
             <div className="actions flex gap-sm my-sm">
-              <Link to="/courses" className="btn btn-primary">Our Programs</Link>
+              <Link to="/what-we-do" className="btn btn-primary">Explore What We Do</Link>
+              <Link to="/contact" className="btn btn-secondary">Contact Us</Link>
             </div>
           </div>
-          
+
           <div className="about-intro-visual flex-center">
             <div className="logo-glass-frame">
               <img src={LogoImage} alt="PMI Solutions Logo" className="about-brand-logo" />
@@ -63,95 +58,96 @@ const About = () => {
         </div>
       </SectionWrapper>
 
-      {/* 3. Bento Grid - Mission & Vision */}
+      {/* 3. Mission & Vision */}
       <section className="mission-vision-section py-xl">
         <div className="container grid grid-2 gap-lg" style={{ position: 'relative', zIndex: 2 }}>
-          {/* Box 1: Mission */}
           <div className="glass-panel bento-box flex-column gap-md">
             <div className="bento-box-icon"><FaRocket size={22} /></div>
             <h3>Our Mission</h3>
-            <p className="text-muted" style={{ fontSize: '0.95rem', lineHeight: '1.6' }}>
-              At PMI Solutions, our mission is to empower individuals and organizations by delivering high-quality, globally recognized certifications and practical, industry-aligned training solutions. We are committed to fostering a culture of continuous learning, professional excellence, and career advancement.
+            <p className="text-muted" style={{ fontSize: '0.96rem', lineHeight: '1.65' }}>
+              To deliver reliable, ethical, and responsive third-party recruitment and manpower staffing solutions that connect qualified professionals and site-ready workers with leading employers across Construction, IT, and Oil &amp; Gas industries.
             </p>
           </div>
 
-          {/* Box 2: Vision */}
           <div className="glass-panel bento-box flex-column gap-md">
             <div className="bento-box-icon icon-orange"><FaCompass size={22} /></div>
             <h3>Our Vision</h3>
-            <p className="text-muted" style={{ fontSize: '0.95rem', lineHeight: '1.6' }}>
-              PMI Solutions envisions a world where organizations and individuals consistently deliver successful outcomes through effective project management. It aims to be the leading authority and global community for project professionals, driving excellence, innovation, and positive change.
+            <p className="text-muted" style={{ fontSize: '0.96rem', lineHeight: '1.65' }}>
+              To be recognized as a premier recruitment and workforce partner known for integrity, candidate quality, zero-fee ethical hiring practices, and dependable manpower execution across every sector we serve.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 4. Offering Summary with Mountain Image */}
+      {/* 4. What We Offer */}
       <section className="offerings-about-section py-xl">
         <div className="container grid grid-2 gap-xl align-center" style={{ position: 'relative', zIndex: 2 }}>
           <div className="offerings-graphics flex-center">
-            <img src={MountainImage} alt="Impact Mountain" className="about-section-img" />
+            <img src={MountainImage} alt="Workforce Excellence" className="about-section-img" />
           </div>
 
           <div className="offerings-text flex-column gap-md animate-fade-in">
-            <h2>What We Offer</h2>
+            <h2>Core Staffing Capabilities</h2>
             <p className="text-muted" style={{ fontSize: '1.02rem', lineHeight: '1.7' }}>
-              We provide full-spectrum learning pipelines and specialized career preparation options to meet the needs of all project divisions:
+              We provide full-spectrum recruitment and manpower support tailored to both technical and non-technical requirements:
             </p>
             <ul className="custom-bullets flex-column gap-sm" style={{ paddingLeft: 0 }}>
               <li style={{ color: 'var(--text-dark)', listStyle: 'none', position: 'relative', paddingLeft: '24px', fontSize: '0.95rem' }}>
                 <span style={{ position: 'absolute', left: 0, color: 'var(--accent-color)', fontWeight: '900' }}>✓</span>
-                Globally Recognized PMI Solutions Certifications (PMP®, CAPM®, PMI-ACP®)
+                Third-Party Recruitment &amp; Permanent Staffing
               </li>
               <li style={{ color: 'var(--text-dark)', listStyle: 'none', position: 'relative', paddingLeft: '24px', fontSize: '0.95rem' }}>
                 <span style={{ position: 'absolute', left: 0, color: 'var(--accent-color)', fontWeight: '900' }}>✓</span>
-                Industry-Focused IT Certification Programs (CompTIA, Cisco, EC-Council)
+                Contract Staffing &amp; Turnkey Manpower Supply
               </li>
               <li style={{ color: 'var(--text-dark)', listStyle: 'none', position: 'relative', paddingLeft: '24px', fontSize: '0.95rem' }}>
                 <span style={{ position: 'absolute', left: 0, color: 'var(--accent-color)', fontWeight: '900' }}>✓</span>
-                In-Demand Cloud Certification Training (AWS, Microsoft Azure, Google Cloud)
+                Skilled &amp; Unskilled Workforce Deployment
               </li>
               <li style={{ color: 'var(--text-dark)', listStyle: 'none', position: 'relative', paddingLeft: '24px', fontSize: '0.95rem' }}>
                 <span style={{ position: 'absolute', left: 0, color: 'var(--accent-color)', fontWeight: '900' }}>✓</span>
-                Advanced Cybersecurity & DevOps Learning Tracks
+                Candidate Sourcing, Screening &amp; Interview Coordination
+              </li>
+              <li style={{ color: 'var(--text-dark)', listStyle: 'none', position: 'relative', paddingLeft: '24px', fontSize: '0.95rem' }}>
+                <span style={{ position: 'absolute', left: 0, color: 'var(--accent-color)', fontWeight: '900' }}>✓</span>
+                Workforce Management &amp; Statutory Compliance Support
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      {/* 5. Metrics dashboard */}
-      <section className="metrics-about-section section">
+      {/* 5. Core Sectors */}
+      <section className="metrics-about-section section" style={{ paddingBottom: '5rem' }}>
         <div className="container">
-          <div className="section-header text-center">
-            <h2>Our Global Impact</h2>
-            <p>Validated preparation benchmarks driving excellence across organizations worldwide.</p>
+          <div className="section-header text-center" style={{ marginBottom: 'var(--spacing-xl)' }}>
+            <h2>Our Three Core Industries</h2>
+            <p className="text-muted">Dedicated talent pipelines engineered for sector-specific performance and safety.</p>
           </div>
-          
+
           <div className="grid grid-3 gap-lg text-center" style={{ position: 'relative', zIndex: 2 }}>
             <div className="glass-panel metric-card flex-column align-center gap-sm">
-              <FaGlobe size={32} className="text-accent" />
-              <span className="m-val">200+</span>
-              <span className="m-lbl">Countries & Territories</span>
-            </div>
-            
-            <div className="glass-panel metric-card flex-column align-center gap-sm">
-              <FaUsers size={32} className="text-accent" />
-              <span className="m-val">120K+</span>
-              <span className="m-lbl">Professionals Empowered</span>
+              <FaHardHat size={32} className="text-accent" />
+              <h3>Construction</h3>
+              <span className="m-lbl">Civil &amp; Site Engineers, Project Managers, Safety Officers, Technicians &amp; Site Manpower</span>
             </div>
 
             <div className="glass-panel metric-card flex-column align-center gap-sm">
-              <FaAward size={32} className="text-accent" />
-              <span className="m-val">99.4%</span>
-              <span className="m-lbl">Prep Correlation Rate</span>
+              <FaLaptopCode size={32} className="text-accent" />
+              <h3>Information Technology</h3>
+              <span className="m-lbl">Software &amp; Web Developers, IT Support, Network, System Admins, Data Analysts &amp; IT PMs</span>
+            </div>
+
+            <div className="glass-panel metric-card flex-column align-center gap-sm">
+              <FaOilCan size={32} className="text-accent" />
+              <h3>Oil &amp; Gas / Petroleum</h3>
+              <span className="m-lbl">Mechanical, Electrical, Safety, HSE, QA/QC Engineers, Technicians &amp; Operations Supervisors</span>
             </div>
           </div>
         </div>
       </section>
 
       <style>{`
-        /* Glass layout frames */
         .logo-glass-frame {
           background: rgba(255, 255, 255, 0.9);
           border-radius: 24px;
@@ -161,11 +157,6 @@ const About = () => {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          transition: transform var(--transition-normal);
-        }
-
-        .logo-glass-frame:hover {
-          transform: scale(1.03) rotate(0.5deg);
         }
 
         .about-brand-logo {
@@ -179,11 +170,6 @@ const About = () => {
           border-radius: 20px;
           border: 1px solid rgba(15, 23, 42, 0.08);
           box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
-          transition: transform var(--transition-normal);
-        }
-
-        .about-section-img:hover {
-          transform: translateY(-5px);
         }
 
         .bento-box {
@@ -192,18 +178,10 @@ const About = () => {
           background: #ffffff;
           border: 1px solid rgba(15, 23, 42, 0.08);
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-          transition: all var(--transition-normal);
-        }
-
-        .bento-box:hover {
-          border-color: rgba(255, 122, 0, 0.35);
-          box-shadow: 0 15px 30px rgba(255, 122, 0, 0.08);
-          transform: translateY(-4px);
         }
 
         .bento-box-icon {
           background: rgba(30, 58, 138, 0.08);
-          border: 1px solid rgba(30, 58, 138, 0.2);
           color: var(--secondary-color);
           width: 44px;
           height: 44px;
@@ -212,10 +190,9 @@ const About = () => {
           align-items: center;
           justify-content: center;
         }
-        
+
         .bento-box-icon.icon-orange {
           background: rgba(255, 122, 0, 0.12);
-          border-color: rgba(255, 122, 0, 0.3);
           color: var(--accent-color);
         }
 
@@ -225,26 +202,17 @@ const About = () => {
           background: #ffffff;
           border: 1px solid rgba(15, 23, 42, 0.08);
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .metric-card:hover {
-          transform: translateY(-5px);
-          border-color: rgba(255, 122, 0, 0.35);
-          box-shadow: 0 15px 30px rgba(255, 122, 0, 0.08);
-        }
-
-        .m-val {
-          font-size: 2.2rem;
-          font-weight: 800;
-          color: var(--accent-color);
-          line-height: 1.1;
-          margin-top: var(--spacing-sm);
+        .metric-card h3 {
+          font-size: 1.25rem;
+          margin: 8px 0 4px;
         }
 
         .m-lbl {
-          font-size: 0.82rem;
+          font-size: 0.88rem;
           color: var(--text-muted);
+          line-height: 1.5;
         }
       `}</style>
     </div>

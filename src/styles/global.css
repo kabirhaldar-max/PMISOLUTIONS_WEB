@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import './variables.css';
 @import './utility.css';
 @import './responsive.css';
 
-/* Base CSS Reset */
+/* Reset */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -25,33 +25,38 @@ body {
   overflow-x: hidden;
 }
 
-/* Headings */
+/* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--primary-color);
+  letter-spacing: -0.02em;
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   margin-bottom: var(--spacing-md);
 }
 
 h2 {
-  font-size: 2rem;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
   margin-bottom: var(--spacing-md);
-  position: relative;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
   margin-bottom: var(--spacing-sm);
 }
 
 p {
   margin-bottom: var(--spacing-md);
-  color: var(--text-dark);
+  color: var(--text-body);
 }
 
 a {
@@ -82,17 +87,22 @@ button {
   cursor: pointer;
 }
 
-/* Active navigation link */
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
 .active-link {
   color: var(--accent-color) !important;
   font-weight: 600;
 }
 
-/* Animations */
-@keyframes fadeIn {
+/* Motion */
+@keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -101,5 +111,88 @@ button {
 }
 
 .animate-fade-in {
-  animation: fadeIn var(--transition-normal) forwards;
+  animation: fadeInUp var(--transition-normal) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Company Showcase Logos */
+.company-logo-box {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.company-logo-img {
+  max-width: 160px;
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.company-logo-img.logo-clark {
+  max-width: 185px;
+  max-height: 56px;
+}
+
+.company-logo-img.logo-infosys {
+  max-width: 128px;
+  max-height: 44px;
+}
+
+.company-logo-img.logo-tata {
+  max-width: 102px;
+  max-height: 44px;
+}
+
+.company-monogram {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  height: 48px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(11, 31, 58, 0.12);
+}
+
+.monogram-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+.monogram-text {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.monogram-sub {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.92;
+  line-height: 1.1;
+  margin-top: 1px;
+  white-space: nowrap;
 }

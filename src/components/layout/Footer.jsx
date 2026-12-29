@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaLinkedin } from 'react-icons/fa';
+import { FaLinkedin, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
 import { footerAbout, footerQuickLinks, footerContactInfo, footerPolicyLinks, footerSocialLinks } from '../../data/footerData';
 import LogoImage from '../../assets/images/logo/PMI Solutions.png';
 
@@ -13,31 +13,31 @@ const Footer = () => {
     e.preventDefault();
     if (!email) return;
     setSubscribed(true);
-    setSuccessMsg('Submitting email...');
+    setSuccessMsg('Submitting...');
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
         },
         body: JSON.stringify({
-          access_key: "ef703b89-4260-498d-90f8-5947a84ba4ab",
-          subject: "New PMIS Newsletter Subscription",
-          email: email
+          access_key: 'ef703b89-4260-498d-90f8-5947a84ba4ab',
+          subject: 'New PMIS Updates Subscription',
+          email
         })
       });
-      
+
       const result = await response.json();
       if (result.success) {
-        setSuccessMsg('Thank you for subscribing to our newsletter!');
+        setSuccessMsg('Thank you for subscribing to our updates!');
         setEmail('');
       } else {
         setSuccessMsg('Something went wrong. Please try again.');
       }
     } catch (error) {
-      console.error("Newsletter submission error:", error);
+      console.error('Newsletter submission error:', error);
       setSuccessMsg('Network error. Please try again later.');
     }
 
@@ -50,61 +50,58 @@ const Footer = () => {
   return (
     <footer className="site-footer">
       <div className="container footer-top-grid">
-        {/* Left Column: Brand & Newsletter */}
+        {/* Column 1: Brand & Newsletter */}
         <div className="footer-col brand-col">
           <Link to="/" className="footer-logo-area">
-            <img src={LogoImage} alt="PMI Solutions Logo" className="footer-logo" />
-            <div className="logo-text-wrapper light">
-              <span className="logo-main-text">PMI</span>
-              <span className="logo-sub-text">SOLUTIONS</span>
+            <div className="footer-logo-chip">
+              <img src={LogoImage} alt="PMI Solutions Logo" className="footer-logo" />
+            </div>
+            <div className="footer-brand-text">
+              <span className="footer-brand-main">PMI</span>
+              <span className="footer-brand-sub">SOLUTIONS</span>
             </div>
           </Link>
           <p className="footer-subtext">{footerAbout.subText}</p>
-          
-          <div className="footer-social-wrapper">
-            <span className="social-heading">Connect With Us</span>
-            <div className="social-icons">
-              {footerSocialLinks.map((social, idx) => (
-                <a
-                  key={idx}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link-badge linkedin"
-                  aria-label="LinkedIn Profile"
-                >
-                  <FaLinkedin className="social-icon" />
-                  <span>LinkedIn</span>
-                </a>
-              ))}
-            </div>
+
+          <div className="footer-social-row">
+            {footerSocialLinks.map((social, idx) => (
+              <a
+                key={idx}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-linkedin-btn"
+                aria-label="Follow PMI Solutions on LinkedIn"
+              >
+                <FaLinkedin size={16} />
+                <span>LinkedIn</span>
+              </a>
+            ))}
           </div>
 
-          <form className="newsletter-form" onSubmit={handleSubscribe}>
-            <div className="form-group">
-              <input 
-                type="email" 
-                placeholder="Email Address *" 
-                className="form-control footer-input" 
+          <form className="footer-newsletter" onSubmit={handleSubscribe}>
+            <label htmlFor="footer-email" className="newsletter-label">Stay updated on hiring &amp; workforce insights</label>
+            <div className="newsletter-inline">
+              <input
+                id="footer-email"
+                type="email"
+                placeholder="Work email address"
+                className="footer-input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                required 
+                required
               />
+              <button type="submit" className="btn btn-primary footer-submit-btn" disabled={subscribed}>
+                Subscribe
+              </button>
             </div>
-            <div className="newsletter-checkbox">
-              <input type="checkbox" id="newsletter-check" required defaultChecked />
-              <label htmlFor="newsletter-check">{footerAbout.newsletterTitle}</label>
-            </div>
-            <button type="submit" className="btn btn-primary footer-submit-btn">
-              Submit
-            </button>
-            {successMsg && <span className="newsletter-success">{successMsg}</span>}
+            {successMsg && <span className="newsletter-status">{successMsg}</span>}
           </form>
         </div>
 
-        {/* Middle Column: Quick Links */}
-        <div className="footer-col links-col">
-          <h4 className="footer-heading">Quick Links</h4>
+        {/* Column 2: Navigation */}
+        <div className="footer-col">
+          <h4 className="footer-heading">Company</h4>
           <ul className="footer-links-list">
             {footerQuickLinks.map((link, idx) => (
               <li key={idx}>
@@ -116,31 +113,35 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Middle-Right Column: Contact Info */}
-        <div className="footer-col contact-col">
-          <h4 className="footer-heading">Contact Us</h4>
-          <p className="contact-email">
-            <strong>Email:</strong> <a href={`mailto:${footerContactInfo.email}`}>{footerContactInfo.email}</a>
-          </p>
-          <div className="contact-email">
-            <strong>Phone:</strong>
+        {/* Column 3: Contact */}
+        <div className="footer-col">
+          <h4 className="footer-heading">Contact</h4>
+          <div className="footer-contact-list">
+            <a href={`mailto:${footerContactInfo.email}`} className="footer-contact-row">
+              <FaEnvelope className="footer-contact-icon" aria-hidden="true" />
+              <span>{footerContactInfo.email}</span>
+            </a>
             {footerContactInfo.phones.map((num, i) => (
-              <a key={i} href={`tel:${num.replace(/\s/g, '')}`} style={{ display: 'block' }}>{num}</a>
+              <a key={i} href={`tel:${num.replace(/\s/g, '')}`} className="footer-contact-row">
+                <FaPhoneAlt className="footer-contact-icon" aria-hidden="true" />
+                <span>{num}</span>
+              </a>
             ))}
-          </div>
-          <div className="address-details">
             {footerContactInfo.addresses.map((addr, idx) => (
-              <div key={idx} style={{ marginBottom: '12px' }}>
-                <strong style={{ color: 'var(--text-dark)', fontWeight: '700', display: 'block' }}>{addr.name}:</strong>
-                <p style={{ margin: '2px 0 0 0', fontSize: '0.85rem', lineHeight: '1.4' }}>{addr.detail}</p>
+              <div key={idx} className="footer-address-item">
+                <FaMapMarkerAlt className="footer-contact-icon" aria-hidden="true" />
+                <div>
+                  <strong>{addr.name}</strong>
+                  <p>{addr.detail}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Right Column: Policies */}
-        <div className="footer-col policies-col">
-          <h4 className="footer-heading">Policies</h4>
+        {/* Column 4: Policies */}
+        <div className="footer-col">
+          <h4 className="footer-heading">Legal</h4>
           <ul className="footer-links-list">
             {footerPolicyLinks.map((link, idx) => (
               <li key={idx}>
@@ -154,146 +155,165 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom">
-        <div className="container flex-between flex-wrap gap-md align-center">
-          <p className="copyright">
-            &copy; {new Date().getFullYear()} PMI Solutions. All Rights Reserved.
-          </p>
-          <div className="footer-bottom-social">
-            {footerSocialLinks.map((social, idx) => (
-              <a
-                key={idx}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-linkedin-icon-link"
-                title="PMI Solutions on LinkedIn"
-                aria-label="PMI Solutions on LinkedIn"
-              >
-                <FaLinkedin />
-              </a>
-            ))}
-          </div>
-          <p className="disclaimer">
-            Delivering Globally Recognized Certifications in Different Domains.
+        <div className="container footer-bottom-inner">
+          <p className="copyright">&copy; {new Date().getFullYear()} PMI Solutions. All Rights Reserved.</p>
+          <p className="footer-disclaimer">
+            Third-Party Recruitment &amp; Manpower Staffing Agency — Construction, IT, and Oil &amp; Gas.
           </p>
         </div>
       </div>
 
       <style>{`
         .site-footer {
-          background-color: #f8fafc;
-          color: #475569;
-          padding-top: var(--spacing-xxl);
-          border-top: 1px solid rgba(15, 23, 42, 0.08);
+          background: var(--gradient-navy);
+          color: #CBD5E1;
+          padding-top: 4.25rem;
+          border-top: 3px solid var(--accent-color);
         }
 
         .footer-top-grid {
           display: grid;
-          grid-template-columns: 2.2fr 1fr 1.8fr 1.2fr;
-          gap: var(--spacing-xxl);
-          padding-bottom: var(--spacing-xxl);
+          grid-template-columns: 1.9fr 0.85fr 1.55fr 0.85fr;
+          gap: 2.5rem;
+          padding-bottom: 3.5rem;
         }
 
         .footer-col {
           display: flex;
           flex-direction: column;
-          gap: var(--spacing-md);
+          gap: 1.1rem;
         }
 
         .footer-logo-area {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          width: fit-content;
+        }
+
+        .footer-logo-chip {
+          background: #FFFFFF;
+          border-radius: 10px;
+          padding: 6px 10px;
           display: flex;
           align-items: center;
-          gap: var(--spacing-sm);
+          justify-content: center;
         }
 
         .footer-logo {
-          height: 170px;
+          height: 36px;
           width: auto;
           object-fit: contain;
         }
 
-        .logo-text-wrapper.light .logo-main-text {
-          color: #0f172a;
-          font-size: 1.45rem;
-          font-weight: 800;
-          letter-spacing: 1px;
-          line-height: 0.95;
+        .footer-brand-text {
+          display: flex;
+          flex-direction: column;
+          font-family: var(--font-heading);
         }
 
-        .logo-text-wrapper.light .logo-sub-text {
-          font-size: 0.7rem;
-          font-weight: 700;
-          letter-spacing: 3.5px;
-          color: var(--accent-color);
+        .footer-brand-main {
+          color: #FFFFFF;
+          font-size: 1.3rem;
+          font-weight: 800;
+          letter-spacing: 0.04em;
           line-height: 1;
-          margin-top: 2px;
+        }
+
+        .footer-brand-sub {
+          color: var(--accent-color);
+          font-size: 0.62rem;
+          font-weight: 700;
+          letter-spacing: 0.28em;
+          margin-top: 3px;
         }
 
         .footer-subtext {
-          color: #475569;
+          color: #94A3B8;
           font-size: 0.92rem;
           line-height: 1.6;
+          max-width: 360px;
+          margin: 0;
         }
 
-        .footer-social-wrapper {
-          margin: 4px 0;
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-
-        .social-heading {
-          font-size: 0.8rem;
-          font-weight: 600;
-          color: #475569;
-          letter-spacing: 0.5px;
-          text-transform: uppercase;
-        }
-
-        .social-icons {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-
-        .social-link-badge {
+        .footer-linkedin-btn {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          padding: 8px 16px;
-          border-radius: 6px;
-          font-size: 0.88rem;
+          padding: 0.5rem 0.95rem;
+          border-radius: var(--radius-sm);
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          color: #FFFFFF;
+          font-size: 0.85rem;
           font-weight: 600;
-          text-decoration: none;
-          transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: background-color var(--transition-fast), border-color var(--transition-fast);
         }
 
-        .social-link-badge.linkedin {
-          color: #0077b5;
-          background: rgba(0, 119, 181, 0.08);
-          border: 1px solid rgba(0, 119, 181, 0.25);
+        .footer-linkedin-btn:hover {
+          background: #0A66C2;
+          border-color: #0A66C2;
         }
 
-        .social-link-badge.linkedin:hover {
-          background: #0077b5;
-          color: #ffffff;
-          border-color: #0077b5;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 14px rgba(0, 119, 181, 0.25);
+        .footer-newsletter {
+          display: flex;
+          flex-direction: column;
+          gap: 0.55rem;
+          max-width: 360px;
+          margin-top: 0.25rem;
         }
 
-        .social-link-badge .social-icon {
-          font-size: 1.15rem;
+        .newsletter-label {
+          font-size: 0.82rem;
+          font-weight: 500;
+          color: #CBD5E1;
+        }
+
+        .newsletter-inline {
+          display: flex;
+          gap: 0.5rem;
+        }
+
+        .footer-input {
+          flex: 1;
+          min-width: 0;
+          padding: 0.65rem 0.9rem;
+          border-radius: var(--radius-sm);
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          background: rgba(255, 255, 255, 0.06);
+          color: #FFFFFF;
+          font-size: 0.88rem;
+        }
+
+        .footer-input::placeholder {
+          color: #94A3B8;
+        }
+
+        .footer-input:focus {
+          border-color: var(--accent-color);
+          background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-submit-btn {
+          padding: 0.62rem 1.15rem;
+          font-size: 0.85rem;
+          min-height: 42px;
+        }
+
+        .newsletter-status {
+          font-size: 0.8rem;
+          color: #86EFAC;
         }
 
         .footer-heading {
-          color: #0f172a;
-          font-size: 1.05rem;
-          font-weight: 600;
+          color: #FFFFFF;
+          font-size: 0.88rem;
+          font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 1px;
+          letter-spacing: 0.08em;
+          margin-bottom: 0.2rem;
           position: relative;
-          padding-bottom: var(--spacing-xs);
+          padding-bottom: 0.6rem;
         }
 
         .footer-heading::after {
@@ -301,169 +321,104 @@ const Footer = () => {
           position: absolute;
           bottom: 0;
           left: 0;
-          width: 30px;
+          width: 28px;
           height: 2px;
-          background-color: var(--accent-color);
+          background: var(--accent-color);
         }
 
         .footer-links-list {
           display: flex;
           flex-direction: column;
-          gap: var(--spacing-sm);
+          gap: 0.65rem;
         }
 
         .footer-link-item {
-          color: #475569;
-          transition: all var(--transition-normal);
-          display: inline-block;
+          color: #CBD5E1;
           font-size: 0.92rem;
+          transition: color var(--transition-fast), transform var(--transition-fast);
+          display: inline-block;
         }
 
         .footer-link-item:hover {
-          color: #0f172a;
-          transform: translateX(4px);
+          color: #FFFFFF;
+          transform: translateX(3px);
         }
 
-        .contact-email {
-          color: #475569;
-          font-size: 0.92rem;
-          line-height: 1.6;
-        }
-
-        .contact-email a {
-          color: var(--accent-color);
-          font-weight: 600;
-          transition: color var(--transition-fast);
-        }
-
-        .contact-email a:hover {
-          color: #0f172a;
-        }
-
-        .address-details {
-          font-size: 0.92rem;
-          line-height: 1.6;
-          color: #475569;
-        }
-
-        .address-details p {
-          margin: 2px 0;
-          color: #475569;
-        }
-
-        .address-details strong {
-          color: #0f172a;
-          display: block;
-          margin-bottom: var(--spacing-xs);
-        }
-
-        .newsletter-form {
+        .footer-contact-list {
           display: flex;
           flex-direction: column;
-          gap: var(--spacing-sm);
-          max-width: 320px;
+          gap: 0.85rem;
         }
 
-        .footer-input {
-          background-color: #ffffff;
-          border: 1px solid rgba(15, 23, 42, 0.15);
-          color: #0f172a;
-          padding: 0.6rem 0.8rem;
+        .footer-contact-row,
+        .footer-address-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          font-size: 0.88rem;
+          color: #CBD5E1;
+          line-height: 1.5;
+        }
+
+        .footer-contact-row:hover {
+          color: #FFFFFF;
+        }
+
+        .footer-contact-icon {
+          color: var(--accent-color);
+          margin-top: 4px;
+          flex-shrink: 0;
           font-size: 0.9rem;
         }
 
-        .footer-input::placeholder {
-          color: #94a3b8;
+        .footer-address-item strong {
+          display: block;
+          color: #FFFFFF;
+          font-weight: 600;
+          margin-bottom: 2px;
         }
 
-        .footer-input:focus {
-          border-color: var(--accent-color);
-          background-color: #ffffff;
-        }
-
-        .newsletter-checkbox {
-          display: flex;
-          align-items: flex-start;
-          gap: var(--spacing-sm);
-        }
-
-        .newsletter-checkbox input[type="checkbox"] {
-          margin-top: 4px;
-          cursor: pointer;
-        }
-
-        .newsletter-checkbox label {
-          font-size: 0.75rem;
-          color: #475569;
-          cursor: pointer;
-          user-select: none;
-        }
-
-        .footer-submit-btn {
-          width: fit-content;
-          padding: 0.5rem 1.5rem;
-          font-size: 0.8rem;
-        }
-
-        .newsletter-success {
-          color: #16a34a;
-          font-size: 0.85rem;
+        .footer-address-item p {
+          margin: 0;
+          color: #94A3B8;
+          font-size: 0.83rem;
         }
 
         .footer-bottom {
-          border-top: 1px solid rgba(15, 23, 42, 0.08);
-          padding: var(--spacing-lg) 0;
-          font-size: 0.85rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+          padding: 1.35rem 0;
+          background: rgba(5, 16, 31, 0.45);
         }
 
-        .footer-bottom-social {
+        .footer-bottom-inner {
           display: flex;
           align-items: center;
-          gap: 10px;
+          justify-content: space-between;
+          gap: 1rem;
+          flex-wrap: wrap;
         }
 
-        .footer-linkedin-icon-link {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 36px;
-          height: 36px;
-          border-radius: 50%;
-          background: rgba(0, 119, 181, 0.08);
-          color: #0077b5;
-          font-size: 1.2rem;
-          transition: all 0.25s ease;
-          border: 1px solid rgba(0, 119, 181, 0.2);
-        }
-
-        .footer-linkedin-icon-link:hover {
-          background: #0077b5;
-          color: #ffffff;
-          border-color: #0077b5;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(0, 119, 181, 0.25);
-        }
-
-        .copyright {
-          margin-bottom: 0;
-        }
-
-        .disclaimer {
-          margin-bottom: 0;
-          color: #64748b;
+        .copyright,
+        .footer-disclaimer {
+          margin: 0;
+          font-size: 0.83rem;
+          color: #94A3B8;
         }
 
         @media (max-width: 1024px) {
           .footer-top-grid {
             grid-template-columns: repeat(2, 1fr);
-            gap: var(--spacing-xl);
           }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 640px) {
           .footer-top-grid {
             grid-template-columns: 1fr;
-            gap: var(--spacing-xl);
+            gap: 2rem;
+          }
+
+          .newsletter-inline {
+            flex-direction: column;
           }
         }
       `}</style>
@@ -472,4 +427,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

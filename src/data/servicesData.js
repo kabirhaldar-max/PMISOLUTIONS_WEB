@@ -1,56 +1,43 @@
 export const whyChooseData = {
-  title: "Why Choose PMI Services?",
-  subtitle: "At PMI Services, it’s not just about certification—it’s about building globally recognized expertise and driving real impact. Here’s why professionals and organizations worldwide trust PMI Services:",
+  title: "Why Partner With PMI Solutions?",
+  subtitle:
+    "As a dedicated third-party recruitment and manpower staffing partner, we help organizations hire faster, stay compliant, and deploy reliable talent across Construction, IT, and Oil & Gas.",
   items: [
     {
       num: "01",
-      title: "Global Authority in Project Management",
-      description: "PMI Services is the world’s leading organization in project management, setting industry standards and best practices followed across sectors. Its frameworks and certifications are considered the gold standard globally."
+      title: "Dedicated Third-Party Recruitment Partner",
+      description:
+        "We operate as an extension of your HR and project teams, managing candidate sourcing, screening, coordination, and deployment end to end."
     },
     {
       num: "02",
-      title: "Widely Recognized Certifications",
-      description: "PMI Services offers industry-leading credentials such as PMP®, CAPM®, PMI-ACP®, and others that validate your skills and enhance your professional credibility across industries and geographies."
+      title: "Multi-Industry Specialization",
+      description:
+        "Focused recruitment pipelines across Construction & EPC, Information Technology (IT), and Oil & Gas / Petroleum industries."
     },
     {
       num: "03",
-      title: "Standards-Based Learning Frameworks",
-      description: "PMI Services develops globally accepted standards like the PMBOK® Guide, providing structured methodologies that ensure consistency, efficiency, and successful project outcomes."
+      title: "Permanent & Contract Flexibility",
+      description:
+        "Whether you need permanent leadership hires or rapid project-based contract manpower, our staffing models adapt to your timelines."
     },
     {
       num: "04",
-      title: "Access to Official Learning Resources",
-      description: "PMI Services provides a rich ecosystem of learning tools, including PMIstandards+™, webinars, publications, and exam preparation resources aligned with the latest industry practices."
+      title: "Skilled & Unskilled Workforce Readiness",
+      description:
+        "From certified Civil, Mechanical, Electrical, and HSE engineers to trade technicians and unskilled site workers, we mobilize complete project teams."
     },
     {
       num: "05",
-      title: "Flexible Learning Pathways",
-      description: "Professionals can choose from self-paced learning, instructor-led training through Recognized Training Partners (ATPs), and digital resources—allowing flexibility based on individual needs."
+      title: "Structured Screening & Compliance",
+      description:
+        "Every candidate is screened for technical proficiency, safety awareness, documentation accuracy, and role alignment before interview submission."
     },
     {
       num: "06",
-      title: "Focus on Real-World Application",
-      description: "PMI Services certifications emphasize practical, scenario-based learning, ensuring professionals can apply their knowledge effectively in real-world project environments."
-    },
-    {
-      num: "07",
-      title: "Continuous Professional Development (PDUs)",
-      description: "PMI Services promotes lifelong learning through its PDU system, helping professionals maintain certifications and stay updated with evolving industry trends."
-    },
-    {
-      num: "08",
-      title: "Global Professional Community & Networking",
-      description: "PMI Services connects millions of professionals worldwide through chapters, events, and communities, enabling collaboration, knowledge sharing, and career opportunities."
-    },
-    {
-      num: "09",
-      title: "Thought Leadership & Industry Insights",
-      description: "PMI Services drives the future of project management through research, reports, and insights on emerging trends like AI, digital transformation, and agile practices, helping professionals stay ahead."
-    },
-    {
-      num: "10",
-      title: "Career Growth & Talent Development",
-      description: "PMI Services supports career advancement with tools, job resources, and skill frameworks that help professionals enhance their capabilities and align with global industry demands."
+      title: "End-to-End Workforce Management",
+      description:
+        "Beyond placement, we support onboarding, documentation, attendance coordination, and replacement continuity throughout the project lifecycle."
     }
   ]
 };
@@ -58,31 +45,35 @@ export const whyChooseData = {
 export const coreOfferings = [
   {
     num: "1",
-    title: "Industry-Leading Standards & Frameworks",
-    description: "PMI Services provides globally recognized standards like PMBOK® to guide effective project management across industries."
+    title: "Third-Party Recruitment & Permanent Staffing",
+    description:
+      "Direct-hire recruitment for technical engineers, IT specialists, managers, and corporate support roles."
   },
   {
     num: "2",
-    title: "Globally Respected Certifications",
-    description: "PMI Services certifications such as PMP®, CAPM®, and PMI-ACP® validate expertise and boost career growth worldwide."
+    title: "Manpower Supply & Contract Staffing",
+    description:
+      "Rapid deployment of skilled and unskilled manpower for short-term, turnkey, and long-term project mandates."
   },
   {
     num: "3",
-    title: "Extensive Learning & Knowledge Resources",
-    description: "PMI Services offers a wide range of learning resources, research, and tools to support continuous professional development."
+    title: "Sourcing, Screening & Interview Coordination",
+    description:
+      "Thorough candidate evaluation, technical shortlisting, scheduling, and offer management to accelerate hiring."
   },
   {
     num: "4",
-    title: "Flexible Learning & Exam Preparation Options",
-    description: "PMI Services enables flexible learning through self-paced, instructor-led training and comprehensive exam preparation tools."
+    title: "Workforce Management & Compliance",
+    description:
+      "Seamless onboarding, documentation, payroll/HR support, and ongoing site workforce coordination."
   }
 ];
 
 export const professionalServicesIntro = {
-  title: "Empowering Project Success globally",
+  title: "Connecting Great Companies With Reliable Talent",
   paragraphs: [
-    "PMI Services is a premier organization dedicated to expanding and establishing excellence in project management. Through globally recognized standards, credentials, and resources, PMI Services empowers individuals and organizations to translate ideas into reality, driving efficiency and success.",
-    "Our comprehensive frameworks guide project delivery across every sector, from technology and healthcare to construction and finance, ensuring projects are completed on time, within budget, and to the highest standards. We are committed to fostering a global community of skilled professionals prepared to navigate the complexities of modern business.",
-    "By partnering with industry leaders and academic institutions, PMI Services provides tools and insights that shape the future of project management, inspiring professionals to lead change and make an impact in their fields."
+    "PMI Solutions is a third-party recruitment and manpower staffing agency committed to helping organizations across Construction, Information Technology (IT), and Oil & Gas / Petroleum build high-performing teams.",
+    "We combine structured sourcing, rigorous screening, and hands-on interview coordination with flexible permanent and contract staffing models so our clients can deliver critical projects safely, on schedule, and within budget.",
+    "From executive and engineering mandates to skilled technicians and unskilled site manpower, we deliver reliable talent solutions tailored to real-world operational needs."
   ]
 };

@@ -1,95 +1,80 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { FaArrowRight } from 'react-icons/fa';
 
-const Hero = ({ 
-  title, 
-  subtitle, 
-  ctaText = 'Get Started', 
-  ctaPath = '/contact', 
+const Hero = ({
+  title,
+  subtitle,
+  ctaText = 'Get Started',
+  ctaPath = '/contact',
   className = '',
   videoSrc = null,
   backgroundImage = null,
-  ...props 
+  ...props
 }) => {
   return (
-    <section className={`hero-banner flex-center ${videoSrc ? 'has-video' : ''} ${className}`} style={backgroundImage ? { backgroundImage: `url(${backgroundImage})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' } : {}} {...props}>
+    <section
+      className={`hero-banner flex-center ${videoSrc ? 'has-video' : ''} ${className}`}
+      style={
+        backgroundImage
+          ? {
+              backgroundImage: `url(${backgroundImage})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            }
+          : {}
+      }
+      {...props}
+    >
       {videoSrc && (
-        <video 
-          className="hero-video-bg" 
-          autoPlay 
-          loop 
-          muted 
-          playsInline
-        >
+        <video className="hero-video-bg" autoPlay loop muted playsInline>
           <source src={videoSrc} type="video/mp4" />
         </video>
       )}
 
-      {videoSrc && <div className="hero-video-overlay"></div>}
-      {backgroundImage && <div className="hero-image-overlay"></div>}
+      {videoSrc && <div className="hero-video-overlay" />}
+      {backgroundImage && <div className="hero-image-overlay" />}
 
       <div className="container hero-container animate-fade-in">
+        <span className="hero-banner-eyebrow">PMI Solutions</span>
         <h1 className="hero-title">{title}</h1>
         {subtitle && <p className="hero-subtitle">{subtitle}</p>}
         <div className="hero-actions">
-          <Link to={ctaPath} className="btn btn-primary hero-btn">
+          <Link to={ctaPath} className="btn btn-primary">
             {ctaText}
+            <FaArrowRight size={13} aria-hidden="true" />
           </Link>
         </div>
       </div>
 
       <style>{`
         .hero-banner {
-          background: linear-gradient(135deg, #0a1d37 0%, #132c4a 100%);
-          padding: 8.5rem 0 6.5rem 0; /* Add top spacing for fixed header */
+          background: var(--gradient-navy);
+          padding: 7rem 0 4.5rem;
           text-align: center;
-          color: var(--text-light);
+          color: #FFFFFF;
           position: relative;
           overflow: hidden;
-          min-height: 50vh;
-        }
-
-        .hero-banner::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: radial-gradient(circle at 80% 20%, rgba(240, 112, 0, 0.12) 0%, transparent 50%);
-          pointer-events: none;
+          min-height: 400px;
+          margin-top: 76px;
         }
 
         .hero-video-bg {
           position: absolute;
-          top: 50%;
-          left: 50%;
+          inset: 0;
           width: 100%;
           height: 100%;
           object-fit: cover;
-          transform: translate(-50%, -50%);
           z-index: 1;
           pointer-events: none;
         }
 
-        .hero-video-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(135deg, rgba(10, 29, 55, 0.78) 0%, rgba(19, 44, 74, 0.82) 100%);
-          z-index: 2;
-          pointer-events: none;
-        }
-
+        .hero-video-overlay,
         .hero-image-overlay {
           position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(135deg, rgba(10, 29, 55, 0.75) 0%, rgba(19, 44, 74, 0.8) 100%);
+          inset: 0;
+          background: linear-gradient(135deg, rgba(11, 31, 58, 0.88) 0%, rgba(22, 51, 91, 0.78) 100%);
           z-index: 2;
           pointer-events: none;
         }
@@ -97,52 +82,48 @@ const Hero = ({
         .hero-container {
           position: relative;
           z-index: 3;
-          max-width: 900px;
+          max-width: 820px;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: var(--spacing-md);
+          gap: 0.75rem;
+        }
+
+        .hero-banner-eyebrow {
+          font-size: 0.74rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.14em;
+          color: #FDBA74;
+          background: rgba(249, 115, 22, 0.16);
+          border: 1px solid rgba(253, 186, 116, 0.35);
+          padding: 0.3rem 0.9rem;
+          border-radius: var(--radius-pill);
         }
 
         .hero-title {
-          font-size: 2.8rem;
-          color: var(--text-light);
-          font-weight: 800;
-          line-height: 1.2;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          margin-bottom: var(--spacing-sm);
+          color: #FFFFFF;
+          margin-bottom: 0.25rem;
         }
 
         .hero-subtitle {
-          font-size: 1.25rem;
-          color: #cbd5e0;
-          max-width: 750px;
-          line-height: 1.5;
-          margin-bottom: var(--spacing-lg);
+          font-size: 1.12rem;
+          color: #E2E8F0;
+          max-width: 680px;
+          line-height: 1.6;
+          margin-bottom: 0.75rem;
         }
 
         .hero-actions {
           display: flex;
-          gap: var(--spacing-md);
           justify-content: center;
-          width: 100%;
-        }
-
-        .hero-btn {
-          padding: 0.9rem 2.25rem;
-          font-size: 1rem;
-          font-weight: 700;
         }
 
         @media (max-width: 768px) {
           .hero-banner {
-            padding: 7.5rem 0 5rem 0;
-            min-height: auto;
-          }
-
-          .hero-title {
-            font-size: 2rem;
+            padding: 4.5rem 0 3.5rem;
+            min-height: 300px;
+            margin-top: 68px;
           }
 
           .hero-subtitle {
