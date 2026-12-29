@@ -3,12 +3,16 @@ import { Link } from 'react-router-dom';
 import SectionWrapper from '../components/shared/SectionWrapper';
 import Hero from '../components/sections/Hero';
 import CompanyLogo from '../components/shared/CompanyLogo';
+import LogoImage from '../assets/images/logo/PMI Solutions.png';
 import {
   recruitmentServices,
   industryVerticals,
   thirdPartyPartnerNote,
   lifecyclePillars,
-  recruitmentProcessSteps
+  recruitmentProcessSteps,
+  companyOverview,
+  ourCredo,
+  companyTimeline
 } from '../data/recruitmentData';
 import {
   FaUserTie,
@@ -56,17 +60,78 @@ const WhatWeDo = () => {
         className="wwd-hero animate-fade-in"
       />
 
-      {/* 1. Overview & Tech-Led Talent Solutions (Inspired by CIEL HR lifecycle approach) */}
-      <section className="page-header py-xl bg-gray">
-        <div className="container animate-fade-in">
-          <span className="section-label">Who We Serve & How We Work</span>
-          <h1>End-to-End Talent Solutions & Workforce Excellence</h1>
-          <p className="lead-p">
-            PMI Solutions is a third-party recruitment and manpower staffing agency dedicated to helping organizations solve complex hiring and workforce challenges. Combining structured recruitment science, data-driven candidate sourcing, and modern HR processes, we deliver reliable talent solutions across the entire employee lifecycle.
-          </p>
-          <p className="lead-p">
-            From permanent executive placements and Recruitment Process Outsourcing (RPO) to project-based (EPC) staffing, IT staffing, value staffing, and skilled and unskilled manpower mobilization, our team partners closely with employers in <strong>Construction</strong>, <strong>Information Technology (IT)</strong>, and <strong>Oil &amp; Gas / Petroleum</strong> to build future-ready workforces.
-          </p>
+      {/* 1. Overview Split (Text + Brand Logo) */}
+      <section className="wwd-overview-split">
+        <div className="container wwd-overview-grid">
+          <div className="wwd-overview-copy">
+            <span className="eyebrow">About PMI Solutions</span>
+            <h2>{companyOverview.heading}</h2>
+            <p>{companyOverview.paragraph}</p>
+          </div>
+          <div className="wwd-overview-brand">
+            <div className="wwd-brand-card">
+              <img src={LogoImage} alt="PMI Solutions Logo" className="wwd-brand-logo" />
+              <div className="wwd-brand-wordmark">
+                <span className="brand-main">PMI</span>
+                <span className="brand-sub">SOLUTIONS</span>
+              </div>
+              <p className="wwd-brand-caption">Third-Party Recruitment &amp; Manpower</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1B. Our Credo (Growth, Professionalism, Dignity, Diversity) */}
+      <section className="wwd-credo-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">Core Values</span>
+            <h2>Our Credo</h2>
+            <p>The four principles that guide how we recruit, screen, coordinate, and deploy manpower across every project.</p>
+          </div>
+
+          <div className="credo-flow">
+            <div className="credo-wave-line" aria-hidden="true" />
+            {ourCredo.map((pillar) => (
+              <div key={pillar.id} className={`credo-pillar credo-${pillar.position}`}>
+                <div className="credo-badge-wrap">
+                  <div className="credo-circle">
+                    <span>{pillar.title}</span>
+                  </div>
+                </div>
+                <ul className="credo-points">
+                  {pillar.points.map((pt, idx) => (
+                    <li key={idx}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 1C. Timeline */}
+      <section className="wwd-timeline-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">Our Journey</span>
+            <h2>Timeline</h2>
+            <p>Key milestones in building a dependable third-party recruitment partner across Construction, IT, and Oil &amp; Gas.</p>
+          </div>
+
+          <div className="journey-timeline-track">
+            <div className="journey-timeline-line" aria-hidden="true" />
+            {companyTimeline.map((item, idx) => (
+              <div key={idx} className={`journey-item journey-${item.side}`}>
+                <div className="journey-node" aria-hidden="true" />
+                <div className="journey-card">
+                  <span className="journey-year">{item.year}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -250,6 +315,296 @@ const WhatWeDo = () => {
           line-height: 1.75;
           max-width: 960px;
           margin-bottom: var(--spacing-md);
+        }
+
+        /* Overview Split */
+        .wwd-overview-split {
+          background: var(--bg-secondary);
+          padding: 4.25rem 0;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .wwd-overview-grid {
+          display: grid;
+          grid-template-columns: 1.35fr 0.65fr;
+          gap: 3rem;
+          align-items: center;
+        }
+
+        .wwd-overview-copy h2 {
+          margin-bottom: 1rem;
+        }
+
+        .wwd-overview-copy p {
+          font-size: 1.05rem;
+          line-height: 1.8;
+          color: var(--text-body);
+          margin: 0;
+        }
+
+        .wwd-overview-brand {
+          display: flex;
+          justify-content: center;
+        }
+
+        .wwd-brand-card {
+          background: #FFFFFF;
+          border: 1px solid var(--border-color);
+          border-radius: var(--radius-xl);
+          padding: 2rem 2.5rem;
+          box-shadow: var(--card-shadow);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 0.65rem;
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .wwd-brand-logo {
+          height: 64px;
+          width: auto;
+          object-fit: contain;
+        }
+
+        .wwd-brand-wordmark {
+          display: flex;
+          flex-direction: column;
+          font-family: var(--font-heading);
+          line-height: 1;
+        }
+
+        .wwd-brand-wordmark .brand-main {
+          font-size: 1.8rem;
+          font-weight: 800;
+          color: var(--primary-color);
+          letter-spacing: 0.05em;
+        }
+
+        .wwd-brand-wordmark .brand-sub {
+          font-size: 0.72rem;
+          font-weight: 700;
+          color: var(--accent-color);
+          letter-spacing: 0.34em;
+          margin-top: 4px;
+        }
+
+        .wwd-brand-caption {
+          font-size: 0.78rem;
+          color: var(--text-muted);
+          margin: 0.25rem 0 0;
+        }
+
+        /* Our Credo */
+        .wwd-credo-section {
+          background: #FFFFFF;
+          padding: 5rem 0;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .credo-flow {
+          position: relative;
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 1.5rem;
+          align-items: stretch;
+          padding-top: 0.5rem;
+        }
+
+        .credo-wave-line {
+          position: absolute;
+          top: 78px;
+          left: 10%;
+          right: 10%;
+          height: 4px;
+          background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color), var(--secondary-color));
+          border-radius: 99px;
+          opacity: 0.25;
+          z-index: 0;
+        }
+
+        .credo-pillar {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1.25rem;
+        }
+
+        .credo-pillar.credo-bottom {
+          margin-top: 2.25rem;
+        }
+
+        .credo-badge-wrap {
+          display: flex;
+          justify-content: center;
+        }
+
+        .credo-circle {
+          width: 148px;
+          height: 148px;
+          border-radius: 50%;
+          background: var(--gradient-primary);
+          color: #FFFFFF;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 1rem;
+          box-shadow: 0 18px 36px rgba(11, 31, 58, 0.2);
+          border: 5px solid #FFFFFF;
+          transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .credo-pillar:nth-child(even) .credo-circle {
+          background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+        }
+
+        .credo-pillar:hover .credo-circle {
+          transform: translateY(-6px) scale(1.03);
+          box-shadow: 0 24px 42px rgba(29, 78, 216, 0.25);
+        }
+
+        .credo-circle span {
+          font-family: var(--font-heading);
+          font-size: 1.08rem;
+          font-weight: 800;
+          letter-spacing: -0.01em;
+        }
+
+        .credo-points {
+          background: var(--bg-secondary);
+          border: 1px solid var(--border-color);
+          border-radius: var(--radius-md);
+          padding: 1.15rem 1.25rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+          width: 100%;
+          height: 100%;
+        }
+
+        .credo-points li {
+          position: relative;
+          padding-left: 1rem;
+          font-size: 0.86rem;
+          line-height: 1.5;
+          color: var(--text-body);
+        }
+
+        .credo-points li::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0.55em;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--accent-color);
+        }
+
+        /* Timeline */
+        .wwd-timeline-section {
+          background: linear-gradient(180deg, #F6F8FC 0%, #FFFFFF 100%);
+          padding: 5rem 0;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .journey-timeline-track {
+          position: relative;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem 1.5rem;
+          padding: 1rem 0;
+        }
+
+        .journey-timeline-line {
+          display: none;
+        }
+
+        .journey-item {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .journey-node {
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: var(--accent-color);
+          box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.16);
+        }
+
+        .journey-card {
+          background: #FFFFFF;
+          border: 1px solid var(--border-color);
+          border-top: 3px solid var(--secondary-color);
+          border-radius: var(--radius-md);
+          padding: 1.4rem;
+          box-shadow: var(--shadow-sm);
+          height: 100%;
+          transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .journey-card:hover {
+          transform: translateY(-4px);
+          box-shadow: var(--hover-shadow);
+        }
+
+        .journey-year {
+          display: inline-block;
+          font-family: var(--font-heading);
+          font-size: 1.25rem;
+          font-weight: 800;
+          color: var(--secondary-color);
+          margin-bottom: 0.35rem;
+        }
+
+        .journey-card h3 {
+          font-size: 1.05rem;
+          margin-bottom: 0.45rem;
+          color: var(--primary-color);
+        }
+
+        .journey-card p {
+          font-size: 0.9rem;
+          line-height: 1.55;
+          color: var(--text-muted);
+          margin: 0;
+        }
+
+        @media (max-width: 1024px) {
+          .wwd-overview-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+          }
+
+          .credo-flow {
+            grid-template-columns: repeat(2, 1fr);
+          }
+
+          .credo-wave-line {
+            display: none;
+          }
+
+          .credo-pillar.credo-bottom {
+            margin-top: 0;
+          }
+
+          .journey-timeline-track {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (max-width: 640px) {
+          .credo-flow,
+          .journey-timeline-track {
+            grid-template-columns: 1fr;
+          }
         }
 
         /* Lifecycle Pillars */

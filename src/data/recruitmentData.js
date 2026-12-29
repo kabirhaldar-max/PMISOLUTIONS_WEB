@@ -224,3 +224,91 @@ export const recruitmentProcessSteps = [
     desc: "Regular SLA reviews and workforce analytics help us refine hiring quality and keep a steady talent pipeline ready for future projects."
   }
 ];
+
+export const companyOverview = {
+  heading: "Who We Are & What We Do",
+  paragraph:
+    "Incorporated in 2024 with headquarters in Noida and corporate presence in Mumbai, PMI Solutions is a dedicated third-party recruitment and manpower staffing agency specializing in Construction, Information Technology (IT), and Oil & Gas / Petroleum. We deliver end-to-end workforce solutions including permanent staffing, contract staffing, skilled and unskilled manpower supply, candidate sourcing and screening, interview coordination, and ongoing workforce management—helping enterprises hire qualified, compliant talent faster and with complete transparency."
+};
+
+export const ourCredo = [
+  {
+    id: "growth",
+    title: "Growth",
+    position: "top",
+    points: [
+      "We help client teams scale rapidly from single specialist hires to full project manpower without compromising quality.",
+      "We invest in continuous capability building so every candidate and coordinator grows into greater responsibility.",
+      "We believe ambitious infrastructure, IT, and energy projects succeed when people are matched to roles built for long-term growth."
+    ]
+  },
+  {
+    id: "professionalism",
+    title: "Professionalism",
+    position: "bottom",
+    points: [
+      "We honour our commitments to clients, site leaders, candidates, and compliance standards on every mandate.",
+      "We rely on structured screening, technical evaluation, and clear interview coordination to reduce time-to-hire.",
+      "We set transparent SLAs and execute with speed, agility, and consistent documentation across every deployment."
+    ]
+  },
+  {
+    id: "dignity",
+    title: "Dignity",
+    position: "top",
+    points: [
+      "We treat every candidate—from senior engineers to skilled and unskilled site workers—with respect and fairness.",
+      "We uphold a strict zero-fee ethical hiring policy, ensuring no candidate is ever charged for job opportunities.",
+      "We communicate honestly at every stage of sourcing, interviewing, onboarding, and post-deployment support."
+    ]
+  },
+  {
+    id: "diversity",
+    title: "Diversity",
+    position: "bottom",
+    points: [
+      "We source talent across diverse regions, disciplines, and backgrounds to bring varied skills to every project.",
+      "We collaborate closely with hiring managers to build inclusive, safety-focused teams across Construction, IT, and Oil & Gas.",
+      "We value every role equally—knowing engineers, technicians, developers, and support workers all drive project success."
+    ]
+  }
+];
+
+export const companyTimeline = [
+  {
+    year: "Q1 2024",
+    title: "Foundation & Vision",
+    desc: "Incorporated PMI Solutions with a mission to deliver ethical, transparent third-party recruitment and manpower staffing.",
+    side: "top"
+  },
+  {
+    year: "Mid 2024",
+    title: "Construction & EPC Practice",
+    desc: "Launched specialized construction hiring for Civil & Site Engineers, Safety Officers, and site manpower, supporting Clark Construction requirements.",
+    side: "bottom"
+  },
+  {
+    year: "Late 2024",
+    title: "IT Recruitment Desk",
+    desc: "Expanded into Information Technology staffing—sourcing Software & Web Developers, Support, Network Engineers, and IT Project Managers.",
+    side: "top"
+  },
+  {
+    year: "2025",
+    title: "Oil & Gas / Petroleum Expansion",
+    desc: "Built dedicated energy-sector pipelines for Mechanical, Electrical, HSE, QA/QC Engineers, Technicians, and Operations Supervisors.",
+    side: "bottom"
+  },
+  {
+    year: "2025–2026",
+    title: "End-to-End Workforce Management",
+    desc: "Integrated structured screening, interview coordination, onboarding, and multi-location support across Noida and Mumbai.",
+    side: "top"
+  },
+  {
+    year: "Ahead",
+    title: "Scaling Trusted Partnerships",
+    desc: "Growing long-term third-party staffing alliances with faster mobilization, stronger compliance, and zero-fee ethical hiring.",
+    side: "bottom"
+  }
+];
